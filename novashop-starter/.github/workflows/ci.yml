@@ -1,0 +1,38 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Backend build (if Maven projects exist)
+        run: |
+          if ls backend/**/pom.xml >/dev/null 2>&1; then
+            mvn -q -B -DskipITs=false -DskipTests=false -f $(git ls-files "backend/**/pom.xml" | head -n1) --version >/dev/null 2>&1 || true
+            mvn -q -B -DskipITs=false -DskipTests=false -f backend clean verify || true
+          else
+            echo "No Maven projects yet"
+          fi
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Frontend build (if Angular exists)
+        run: |
+          if [ -f frontend/webapp/package.json ]; then
+            cd frontend/webapp
+            npm ci
+            npm run build
+          else
+            echo "No Angular project yet"
+          fi

@@ -1,0 +1,61 @@
+Issue Type,Summary,Description,Epic Name,Epic Link,Parent,Labels,Story Points
+EPIC,Epic A: Platform & DevEx,"Repo, infra, CI/CD",Epic A,,,,
+EPIC,Epic B: Identity & Access,"Auth, JWT, RBAC",Epic B,,,,
+EPIC,Epic C: Catalog & Inventory,"Products, inventory",Epic C,,,,
+EPIC,Epic D: Orders & Payments,"Orders workflow, mock payment",Epic D,,,,
+EPIC,Epic E: Frontend Web,Angular app,Epic E,,,,
+EPIC,Epic F: Observability & Ops,"Metrics, logs, runbook",Epic F,,,,
+STORY,A1: Monorepo & tooling,"Repo init, code style, Jacoco",,Epic A,,platform,3
+STORY,A2: Dockerized infra (Postgres/Redis),"Compose, seed, healthchecks",,Epic A,,platform,3
+STORY,A3: CI pipeline,"Build/lint/test, cache, Testcontainers",,Epic A,,ci,3
+STORY,B1: JWT Auth (login/refresh),"Spring Security, refresh tokens, tests",,Epic B,,security,3
+STORY,B2: Roles & RBAC,"Method/route security, admin-only mutations",,Epic B,,security,3
+STORY,C1: Product CRUD + search,"DTOs, validation, pagination",,Epic C,,catalog,3
+STORY,C2: Inventory reservations,"Reserve/decrement, compensate on failure",,Epic C,,inventory,3
+STORY,D1: Place order workflow,"State machine, idempotency",,Epic D,,orders,3
+STORY,D2: Payment provider (mock),"Simulate success/failure, retries",,Epic D,,payments,3
+STORY,D3: Eventing (optional),"Kafka topics, outbox pattern",,Epic D,,events,3
+STORY,E1: Shell & navigation,"Layout, theming, responsive",,Epic E,,frontend,3
+STORY,E2: Auth UX,"Forms, validation, error toasts",,Epic E,,frontend,3
+STORY,E3: Cart & Checkout,"Cart service, checkout, order history",,Epic E,,frontend,3
+STORY,E4: Admin Console,"Product editor, guard, optimistic updates",,Epic E,,frontend,3
+STORY,F1: Metrics & dashboards,"Micrometer/Prometheus, Grafana panels",,Epic F,,observability,3
+STORY,F2: Logging & tracing,"Correlation IDs, structured logs",,Epic F,,observability,3
+STORY,F3: Load test & runbook,"k6 script, baseline, runbook",,Epic F,,ops,3
+TASK,Repo init,"Monorepo skeleton, README",,Epic A,A1: Monorepo & tooling,platform,1
+TASK,Code style & lint,Spotless/Checkstyle config,,Epic A,A1: Monorepo & tooling,platform,1
+TASK,Jacoco coverage,80% service layer coverage gate,,Epic A,A1: Monorepo & tooling,platform,1
+TASK,Compose file,Postgres/Redis services with healthchecks,,Epic A,A2: Dockerized infra (Postgres/Redis),platform,1
+TASK,Seed data,Flyway baseline & seed script,,Epic A,A2: Dockerized infra (Postgres/Redis),platform,1
+TASK,Health probes,/actuator/health wiring,,Epic A,A2: Dockerized infra (Postgres/Redis),platform,1
+TASK,Backend CI job,Maven build + tests + cache,,Epic A,A3: CI pipeline,ci,1
+TASK,Frontend CI job,Node build for Angular,,Epic A,A3: CI pipeline,ci,1
+TASK,Testcontainers CI,Enable Docker-in-Docker or services,,Epic A,A3: CI pipeline,ci,1
+TASK,Security config,"Password hashing, JWT filters",,Epic B,B1: JWT Auth (login/refresh),security,1
+TASK,Auth endpoints,"/auth/signup, /auth/login, /auth/refresh",,Epic B,B1: JWT Auth (login/refresh),security,1
+TASK,REST Assured tests,Positive/negative auth tests,,Epic B,B1: JWT Auth (login/refresh),security,1
+TASK,Role model,"ADMIN/USER roles, DB schema",,Epic B,B2: Roles & RBAC,security,1
+TASK,Method/route guards,PreAuthorize annotations & gateway,,Epic B,B2: Roles & RBAC,security,1
+TASK,Product entity & repo,JPA + validation + pagination,,Epic C,C1: Product CRUD + search,catalog,1
+TASK,Product API,"CRUD endpoints, OpenAPI docs",,Epic C,C1: Product CRUD + search,catalog,1
+TASK,Angular catalog,"Grid list, detail page, search",,Epic C,C1: Product CRUD + search,frontend,1
+TASK,Reserve stock,"Decrease on order, checks",,Epic C,C2: Inventory reservations,inventory,1
+TASK,Compensation,Rollback on failure,,Epic C,C2: Inventory reservations,inventory,1
+TASK,Order model/state,"States: NEW, PAID, FAILED, CANCELLED",,Epic D,D1: Place order workflow,orders,1
+TASK,Idempotency keys,Prevent duplicate charges,,Epic D,D1: Place order workflow,orders,1
+TASK,Mock provider,"Success/failure toggles, retry/backoff",,Epic D,D2: Payment provider (mock),payments,1
+TASK,Order/payment integration,End-to-end happy path,,Epic D,D2: Payment provider (mock),payments,1
+TASK,Kafka topics,"order.created, order.failed",,Epic D,D3: Eventing (optional),events,1
+TASK,Outbox pattern,Transactional outbox table,,Epic D,D3: Eventing (optional),events,1
+TASK,App shell,"Header/nav/footer, routes",,Epic E,E1: Shell & navigation,frontend,1
+TASK,Auth forms,Login/register with validation,,Epic E,E2: Auth UX,frontend,1
+TASK,JWT interceptor,Attach token to HTTP calls,,Epic E,E2: Auth UX,frontend,1
+TASK,Cart service,"Add/remove items, totals",,Epic E,E3: Cart & Checkout,frontend,1
+TASK,Checkout flow,"Address/payment form, submit",,Epic E,E3: Cart & Checkout,frontend,1
+TASK,Order history,User orders table,,Epic E,E3: Cart & Checkout,frontend,1
+TASK,Admin product editor,Create/edit/delete products,,Epic E,E4: Admin Console,frontend,1
+TASK,Micrometer/Prometheus,/actuator/prometheus set up,,Epic F,F1: Metrics & dashboards,observability,1
+TASK,Grafana dashboard,"Latency, error rate, DB time panels",,Epic F,F1: Metrics & dashboards,observability,1
+TASK,Structured logs,Correlation IDs through gateway,,Epic F,F2: Logging & tracing,observability,1
+TASK,k6 smoke,30s smoke script baseline,,Epic F,F3: Load test & runbook,ops,1
+TASK,Runbook,Troubleshooting & ops steps,,Epic F,F3: Load test & runbook,ops,1
